@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Wifi, Battery, Volume2, Shield } from 'lucide-react';
+import { Search, Wifi, Volume2, Shield } from 'lucide-react';
+import BatteryNuisance from './BatteryNuisance';
 
-const Taskbar = ({ onStartToggle, onVolumeClick }) => {
+const Taskbar = ({ onStartToggle, onVolumeClick, onHoverStart, onHoverEnd }) => {
   const [holdProgress, setHoldProgress] = useState(0);
   const [time, setTime] = useState("");
 
@@ -41,10 +42,10 @@ const Taskbar = ({ onStartToggle, onVolumeClick }) => {
       display: 'flex', alignItems: 'center', padding: '0 10px',
       zIndex: 9999, justifyContent: 'space-between', color: 'white'
     }}>
-      
+
       {/* LEFT SIDE: START & SEARCH */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <div 
+        <div
           onMouseDown={startCharging}
           style={{
             width: '36px', height: '36px', borderRadius: '4px',
@@ -62,8 +63,8 @@ const Taskbar = ({ onStartToggle, onVolumeClick }) => {
           border: '1px solid rgba(255,255,255,0.1)'
         }}>
           <Search size={14} style={{ opacity: 0.5, marginRight: '8px' }} />
-          <input 
-            placeholder="Type to search..." 
+          <input
+            placeholder="Type to search..."
             style={{ background: 'transparent', border: 'none', color: 'white', fontSize: '12px', outline: 'none', width: '100%' }}
           />
         </div>
@@ -74,10 +75,10 @@ const Taskbar = ({ onStartToggle, onVolumeClick }) => {
         <div style={{ display: 'flex', gap: '12px', opacity: 0.7 }}>
           <Shield size={16} />
           <Wifi size={16} />
-          <Battery size={16} />
+          <BatteryNuisance onHoverStart={onHoverStart} onHoverEnd={onHoverEnd} />
         </div>
-        
-        <div 
+
+        <div
           onClick={onVolumeClick}
           style={{ display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', padding: '4px 8px', borderRadius: '4px', background: 'rgba(255,255,255,0.05)' }}
         >

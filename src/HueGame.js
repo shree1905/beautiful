@@ -16,7 +16,7 @@ const HueGame = ({ onClose }) => {
   }, []);
 
   const handleTileClick = (e) => {
-    e.stopPropagation(); 
+    e.stopPropagation();
     if (gameOver) return;
 
     if (tries > 1) {
@@ -24,7 +24,7 @@ const HueGame = ({ onClose }) => {
     } else {
       setTries(0);
       setGameOver(true);
-      
+
       const audio = new Audio('/sounds/fah.mp3');
       audio.play();
 
@@ -47,23 +47,23 @@ const HueGame = ({ onClose }) => {
   return (
     <motion.div
       initial={{ scale: 0.9, opacity: 0, x: "-50%", y: "-50%" }}
-      animate={gameOver 
-        ? { x: ["-50%", "-51%", "-49%", "-51%", "-49%", "-50%"], opacity: 1, scale: 1 } 
+      animate={gameOver
+        ? { x: ["-50%", "-51%", "-49%", "-51%", "-49%", "-50%"], opacity: 1, scale: 1 }
         : { scale: 1, opacity: 1, x: "-50%", y: "-50%" }
       }
       style={{
-        position: 'absolute', 
-        top: '50%', 
+        position: 'absolute',
+        top: '50%',
         left: '50%',
-        width: '380px', 
-        height: '620px', 
+        width: '380px',
+        height: '620px',
         background: '#0a0a0a',
-        borderRadius: '16px', 
+        borderRadius: '16px',
         border: '1px solid #333',
-        display: 'flex', 
-        flexDirection: 'column', 
+        display: 'flex',
+        flexDirection: 'column',
         zIndex: 9999,
-        boxShadow: '0 40px 80px rgba(0,0,0,0.9)', 
+        boxShadow: '0 40px 80px rgba(0,0,0,0.9)',
         overflow: 'hidden'
       }}
     >
@@ -92,21 +92,21 @@ const HueGame = ({ onClose }) => {
         </div>
 
         {showRetry && (
-          <motion.button 
-            initial={{ opacity: 0 }} 
+          <motion.button
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             onClick={resetGame}
-            style={{ 
-                marginTop: '30px', 
-                background: '#ff5f56', 
-                color: 'white', 
-                border: 'none', 
-                padding: '12px 24px', 
-                borderRadius: '20px', 
-                cursor: 'pointer', 
-                fontWeight: 'bold',
-                display: 'flex',
-                alignItems: 'center'
+            style={{
+              marginTop: '30px',
+              background: '#ff5f56',
+              color: 'white',
+              border: 'none',
+              padding: '12px 24px',
+              borderRadius: '20px',
+              cursor: 'pointer',
+              fontWeight: 'bold',
+              display: 'flex',
+              alignItems: 'center'
             }}
           >
             <RotateCcw size={14} style={{ marginRight: '8px' }} /> RETRY

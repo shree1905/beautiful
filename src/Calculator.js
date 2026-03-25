@@ -8,7 +8,7 @@ const Calculator = ({ onClose }) => {
 
   // Create the initial jumbled grid
   useEffect(() => {
-    const original = ['7','8','9','/','4','5','6','*','1','2','3','-','C','0','=','+'];
+    const original = ['7', '8', '9', '/', '4', '5', '6', '*', '1', '2', '3', '-', 'C', '0', '=', '+'];
     setBtns(original);
   }, []);
 
@@ -58,8 +58,8 @@ const Calculator = ({ onClose }) => {
         <X size={18} onClick={onClose} style={{ cursor: 'pointer' }} />
       </div>
 
-      <div style={{ 
-        background: '#0f0c29', padding: '15px', borderRadius: '12px', 
+      <div style={{
+        background: '#0f0c29', padding: '15px', borderRadius: '12px',
         textAlign: 'right', marginBottom: '20px', border: '1px solid #333',
         fontSize: '28px', fontFamily: 'monospace', minHeight: '40px'
       }}>
@@ -68,10 +68,10 @@ const Calculator = ({ onClose }) => {
 
       {/* LayoutGroup makes the sliding animation smooth */}
       <LayoutGroup>
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(4, 1fr)', 
-          gap: '10px' 
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(4, 1fr)',
+          gap: '10px'
         }}>
           {btns.map((btn) => (
             <motion.button
@@ -97,7 +97,7 @@ const Calculator = ({ onClose }) => {
           ))}
         </div>
       </LayoutGroup>
-      
+
       <p style={{ fontSize: '10px', marginTop: '15px', textAlign: 'center', opacity: 0.4 }}>
         PUZZLE MODE ACTIVE: Good luck clicking.
       </p>

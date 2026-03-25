@@ -1,17 +1,35 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
 
-const Icon = ({ name, icon: IconComponent, onOpen, isCatchable = false }) => {
+const Icon = ({ name, icon: IconComponent, onOpen, isCatchable = false, id, color = "#ffffff", onHoverStart, onHoverEnd }) => {
   const [clicks, setClicks] = useState(0);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [isEscaping, setIsEscaping] = useState(false);
 
+  // 3D Tilt Values
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotateX = useTransform(y, [-40, 40], [15, -15]);
+  const rotateY = useTransform(x, [-40, 40], [-15, 15]);
+
+  function handleMouse(event) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    x.set(event.clientX - centerX);
+    y.set(event.clientY - centerY);
+  }
+
+  function handleMouseLeave() {
+    if (onHoverEnd) onHoverEnd();
+    x.set(0);
+    y.set(0);
+  }
+
   const dodge = () => {
     if (!isCatchable) return;
-    
     setIsEscaping(true);
     const margin = 150;
-    // We stay 150px away from edges so it never "hides"
     setPos({
       x: Math.random() * (window.innerWidth - margin),
       y: Math.random() * (window.innerHeight - margin - 100)
@@ -20,20 +38,14 @@ const Icon = ({ name, icon: IconComponent, onOpen, isCatchable = false }) => {
 
   const handleCaught = (e) => {
     e.stopPropagation();
-    
     if (!isCatchable) {
       onOpen(e);
       return;
     }
-
-    if (name === "Calculator.exe") {
-      if (clicks < 2) {
-        setClicks(prev => prev + 1);
-        dodge();
-      } else {
-        onOpen(e);
-        resetIcon();
-      }
+    const isCalculator = name.toLowerCase().includes("calculator");
+    if (isCalculator && clicks < 2) {
+      setClicks(prev => prev + 1);
+      dodge();
     } else {
       onOpen(e);
       resetIcon();
@@ -46,68 +58,86 @@ const Icon = ({ name, icon: IconComponent, onOpen, isCatchable = false }) => {
     setPos({ x: 0, y: 0 });
   };
 
-  // --- THE PHYSICS TWEAK ---
-  const isCalc = name === "Calculator.exe";
-  const springConfig = isCalc 
-    ? { stiffness: 25, damping: 35 } // "Underwater" mode: Very slow and heavy
-    : { stiffness: 60, damping: 25 }; // "Gliding" mode: Smooth but faster
+  const isCalculator = name.toLowerCase().includes("calculator");
+  const springConfig = isCalculator
+    ? { stiffness: 20, damping: 30 }
+    : { stiffness: 45, damping: 20 };
 
   return (
     <motion.div
-      animate={isEscaping ? { 
-        left: pos.x, 
-        top: pos.y, 
-        position: 'fixed' 
-      } : { 
-        y: [0, -4, 0],
-        position: 'relative' 
+      onMouseMove={handleMouse}
+      onMouseLeave={handleMouseLeave}
+      animate={isEscaping ? {
+        left: pos.x,
+        top: pos.y,
+        position: 'fixed'
+      } : {
+        y: [0, -6, 0],
+        position: 'relative'
       }}
-      
-      // Increased delay to 150ms. 
-      // This gives you a massive window to click before it moves.
       onMouseEnter={() => {
-        setTimeout(() => dodge(), 150);
+        if (onHoverStart) onHoverStart(name);
+        if (isCatchable) {
+          setTimeout(() => dodge(), 220);
+        }
       }}
-      
-      transition={{ 
-        type: "spring", 
+      transition={{
+        type: "spring",
         ...springConfig,
-        y: { repeat: Infinity, duration: 2.5, ease: "easeInOut" } 
+        y: { repeat: Infinity, duration: 3, ease: "easeInOut" }
       }}
-      
       onClick={handleCaught}
+      id={id}
       style={{
-        width: '80px',
+        width: '90px',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         cursor: 'pointer',
         zIndex: isEscaping ? 9999 : 1,
         userSelect: 'none',
-        padding: '15px' // Bigger clickable "hitbox"
+        padding: '20px',
+        perspective: '1000px'
       }}
     >
-      <div style={{
-        width: '55px',
-        height: '55px',
-        background: 'rgba(255,255,255,0.1)',
-        borderRadius: '15px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        border: '1px solid rgba(255,255,255,0.2)',
-        boxShadow: isEscaping ? '0 10px 30px rgba(0, 0, 0, 0.2)' : 'none'
+      <motion.div 
+        style={{
+          width: '60px',
+          height: '60px',
+          background: 'rgba(255, 255, 255, 0.05)',
+          backdropFilter: 'blur(12px)',
+          borderRadius: '18px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
+          boxShadow: isEscaping 
+            ? `0 15px 35px rgba(0, 0, 0, 0.4), 0 0 15px ${color}44` 
+            : '0 4px 15px rgba(0, 0, 0, 0.1)',
+          rotateX,
+          rotateY,
+          transformStyle: 'preserve-3d'
+        }}
+        whileHover={{ 
+          scale: 1.1, 
+          boxShadow: `0 0 25px ${color}66`,
+          borderColor: `${color}99`,
+          background: 'rgba(255, 255, 255, 0.1)'
+        }}
+      >
+        <div style={{ transform: 'translateZ(20px)' }}>
+          <IconComponent size={32} color={color} style={{ filter: `drop-shadow(0 0 8px ${color}aa)` }} />
+        </div>
+      </motion.div>
+      <span style={{
+        color: 'white',
+        fontSize: '11px',
+        marginTop: '10px',
+        fontWeight: '500',
+        textShadow: '0 2px 4px rgba(0,0,0,0.5)',
+        opacity: 0.9
       }}>
-        <IconComponent size={30} color="white" />
-      </div>
-      <span style={{ 
-        color: 'white', 
-        fontSize: '11px', 
-        marginTop: '8px',
-        padding: '2px 6px',
-        borderRadius: '4px'
-      }}>
-        {isEscaping && isCalc ? `(${3 - clicks})` : name}
+        {isEscaping && isCalculator ? `(${3 - clicks})` : name}
       </span>
     </motion.div>
   );

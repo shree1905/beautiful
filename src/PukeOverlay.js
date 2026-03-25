@@ -83,34 +83,34 @@ function Envelope({ w = 72, h = 52 }) {
 /* ─────────────────────
    ITEM FACTORIES
 ───────────────────── */
-const DOC_COLORS  = ['#ffffff', '#fff8f0', '#f0fff4', '#f0f8ff', '#fff0f5', '#fffde8'];
+const DOC_COLORS = ['#ffffff', '#fff8f0', '#f0fff4', '#f0f8ff', '#fff0f5', '#fffde8'];
 const LINE_COLORS = ['#d1d5db', '#c7d2fe', '#bbf7d0', '#fed7aa', '#fca5a5'];
-const LABELS      = ['report.docx', 'TODO.txt', 'budget.xlsx', 'notes.txt', 'README.md', 'final_v3.pdf', 'untitled', '????.exe', 'secret.zip', 'why.js'];
+const LABELS = ['report.docx', 'TODO.txt', 'budget.xlsx', 'notes.txt', 'README.md', 'final_v3.pdf', 'untitled', '????.exe', 'secret.zip', 'why.js'];
 const STICKY_CLRS = ['#fde68a', '#86efac', '#93c5fd', '#f9a8d4', '#fdba74', '#d9f99d'];
-const TYPES       = ['doc','doc','doc','doc','crumple','crumple','sticky','ruled','folder','envelope'];
+const TYPES = ['doc', 'doc', 'doc', 'doc', 'crumple', 'crumple', 'sticky', 'ruled', 'folder', 'envelope'];
 
 function makeWave(count, origin) {
   return Array.from({ length: count }).map((_, i) => {
     const angle = Math.random() * Math.PI * 2;
-    const dist  = window.innerWidth * (0.3 + Math.random() * 0.65);
-    const type  = TYPES[Math.floor(Math.random() * TYPES.length)];
+    const dist = window.innerWidth * (0.3 + Math.random() * 0.65);
+    const type = TYPES[Math.floor(Math.random() * TYPES.length)];
     return {
       id: `${Date.now()}-${i}`,
       type,
       ox: origin.x, oy: origin.y,
       tx: Math.cos(angle) * dist,
       ty: Math.sin(angle) * dist,
-      upBurst:  Math.random() * 280 + 70,
-      delay:    Math.random() * 0.2,
+      upBurst: Math.random() * 280 + 70,
+      delay: Math.random() * 0.2,
       duration: Math.random() * 1.8 + 1.6,
       rotation: (Math.random() - 0.5) * 720,
-      docColor:    DOC_COLORS[Math.floor(Math.random()  * DOC_COLORS.length)],
-      lineColor:   LINE_COLORS[Math.floor(Math.random() * LINE_COLORS.length)],
-      label:       Math.random() > 0.45 ? LABELS[Math.floor(Math.random() * LABELS.length)] : '',
+      docColor: DOC_COLORS[Math.floor(Math.random() * DOC_COLORS.length)],
+      lineColor: LINE_COLORS[Math.floor(Math.random() * LINE_COLORS.length)],
+      label: Math.random() > 0.45 ? LABELS[Math.floor(Math.random() * LABELS.length)] : '',
       docW: Math.random() * 20 + 55, docH: Math.random() * 25 + 70,
       lines: Math.floor(Math.random() * 4) + 3,
-      crumpSize:   Math.random() * 28 + 28,
-      crumpColor:  Math.random() > 0.3 ? '#e8e8d0' : '#d4efda',
+      crumpSize: Math.random() * 28 + 28,
+      crumpColor: Math.random() > 0.3 ? '#e8e8d0' : '#d4efda',
       stickyColor: STICKY_CLRS[Math.floor(Math.random() * STICKY_CLRS.length)],
       stickyLines: Math.floor(Math.random() * 2) + 2,
     };
@@ -119,10 +119,10 @@ function makeWave(count, origin) {
 
 function ItemShape({ item }) {
   switch (item.type) {
-    case 'crumple':  return <CrumpledBall color={item.crumpColor}  size={item.crumpSize} />;
-    case 'sticky':   return <StickyNote   color={item.stickyColor} lines={item.stickyLines} />;
-    case 'ruled':    return <RuledPage />;
-    case 'folder':   return <FolderShape />;
+    case 'crumple': return <CrumpledBall color={item.crumpColor} size={item.crumpSize} />;
+    case 'sticky': return <StickyNote color={item.stickyColor} lines={item.stickyLines} />;
+    case 'ruled': return <RuledPage />;
+    case 'folder': return <FolderShape />;
     case 'envelope': return <Envelope />;
     default: return (
       <FlatDoc color={item.docColor} lineColor={item.lineColor}
@@ -148,8 +148,8 @@ const BTN_LABELS = [
 const MAX_GENERATIONS = 5; // on the 5th click → actually clean up with drama
 
 const PukeOverlay = ({ onCleanup, origin = { x: window.innerWidth / 2, y: window.innerHeight / 2 } }) => {
-  const [allItems, setAllItems]   = useState(() => makeWave(50, origin));
-  const [generation, setGen]      = useState(0);
+  const [allItems, setAllItems] = useState(() => makeWave(50, origin));
+  const [generation, setGen] = useState(0);
   const [isCollapsing, setCollapsing] = useState(false);
 
   const handleButton = useCallback(() => {

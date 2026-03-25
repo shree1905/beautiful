@@ -48,7 +48,7 @@ const StartMenu = ({ isOpen, onClose }) => {
           <div style={{ flex: 1 }}>
             <p style={{ fontSize: '10px', opacity: 0.4, marginBottom: '10px' }}>PINNED (BUT ROTATING)</p>
             {['Edge', 'Notepad', 'Paint', 'Command Prompt'].map((app) => (
-              <motion.div 
+              <motion.div
                 key={app}
                 whileHover={{ x: 10, color: '#4cd964' }}
                 style={{ padding: '10px', cursor: 'pointer', borderRadius: '5px', marginBottom: '5px' }}
@@ -65,9 +65,9 @@ const StartMenu = ({ isOpen, onClose }) => {
             </div>
             <Power size={20} color="#ff5f56" style={{ cursor: 'pointer' }} onClick={() => window.location.reload()} />
           </div>
-          
+
           {scareTimer && (
-            <motion.div 
+            <motion.div
               initial={{ width: '100%' }}
               animate={{ width: '0%' }}
               transition={{ duration: 1.2, ease: "linear" }}

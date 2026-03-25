@@ -9,9 +9,9 @@ const ResistantIcon = ({ onOpen }) => {
   const handleTouch = () => {
     if (clicks < 2) {
       // Jump to a new spot
-      setPos({ 
-        x: Math.random() * 300 - 150, 
-        y: Math.random() * 300 - 150 
+      setPos({
+        x: Math.random() * 300 - 150,
+        y: Math.random() * 300 - 150
       });
       setClicks(clicks + 1);
     } else {
